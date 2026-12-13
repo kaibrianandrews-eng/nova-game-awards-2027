@@ -39,8 +39,8 @@ nav .btn{min-height:44px;padding:0 20px;font-size:15px}
 <nav>
   <div class="wrap">
     <a class="logo" href="#top"><svg viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0-10L2.6-2.6 10 0 2.6 2.6 0 10-2.6 2.6-10 0-2.6-2.6Z" fill="#e6b84d"/></svg>NOVA <span style="color:var(--gold)">2027</span></a>
-    <div class="links"><a href="#awards">賞</a><a href="#how">参加方法</a><a href="#rules">ルール</a><a href="#faq">よくある質問</a><a href="live.html">授賞式LIVE</a></div>
-    <a class="btn entry" href="#entry">エントリー</a>
+    <div class="links"><a href="#awards">賞</a><a href="#how">参加方法</a><a href="#rules">ルール</a><a href="#faq">よくある質問</a><a href="live.html" id="navLive">授賞式LIVE</a></div>
+    <a class="btn entry" id="navBtn" href="#entry">エントリー</a>
   </div>
 </nav>
 
@@ -70,11 +70,11 @@ nav .btn{min-height:44px;padding:0 20px;font-size:15px}
       <p class="lead">18歳以下のゲームクリエイターのための大会。お題は自由、作るツールも自由です。</p>
       <p class="lead-en">Calling all game creators under 18. Any idea, any tool.</p>
       <div class="dl">
-        <span class="en">ENTRY DEADLINE</span>
-        <b>提出しめきり：2027年4月30日（金）</b>
+        <span class="en" id="dlLabel">ENTRY DEADLINE</span>
+        <b id="dlTitle">提出しめきり：2027年4月30日（金）</b>
         <div class="cd" id="cd" aria-live="polite"></div>
       </div>
-      <div><a class="btn entry" href="#entry">ゲームを提出する</a></div>
+      <div><a class="btn entry" id="heroBtn" href="#entry">ゲームを提出する</a></div>
     </div>
     <div class="art" aria-hidden="true">
       <svg viewBox="0 0 400 400">
@@ -193,14 +193,17 @@ section{padding:72px 0;border-top:1px solid var(--line)}
 #entry .list{display:inline-block;text-align:left;margin:8px auto 30px;padding:20px 28px;border:1px solid var(--line);background:rgba(20,17,12,.7)}
 #entry .list li{margin-bottom:6px}
 #entry small{display:block;margin-top:16px;color:var(--dim)}
+[hidden]{display:none!important}
+.demo{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9;background:#fff;color:#120e06;font:700 14px/1.4 'Noto Sans JP',sans-serif;padding:10px 18px;border-radius:999px;box-shadow:0 6px 24px rgba(0,0,0,.5);white-space:nowrap}
+.cd span b{font-variant-numeric:tabular-nums}
 footer{padding:28px 0;border-top:1px solid var(--line);color:var(--dim);font-size:14px;text-align:center}
 </style>
 <section id="entry">
   <div class="wrap">
-    <div class="en">ENTRY NOW OPEN</div>
-    <h2>きみのゲームを待ってるよ！</h2>
-    <p>提出フォームで聞かれること</p>
-    <ul class="list">
+    <div class="en" id="entryEn">ENTRY NOW OPEN</div>
+    <h2 id="entryH2">きみのゲームを待ってるよ！</h2>
+    <p id="entryP">提出フォームで聞かれること</p>
+    <ul class="list" id="entryList">
       <li>ニックネーム（本名は書かないでね）</li>
       <li>ゲームのタイトル</li>
       <li>ゲームのリンク（だれでも遊べるページ）</li>
@@ -233,7 +236,7 @@ footer{padding:28px 0;border-top:1px solid var(--line);color:var(--dim);font-siz
     ['ゲームを作る', 'お題は自由。好きなツールで、きみだけのゲームを作ろう。'],
     ['ネットで公開する', 'Scratch、Roblox、itch.ioなどで公開して、だれでも遊べるリンクを用意します。'],
     ['フォームで提出する', 'ニックネーム、タイトル、リンクなどを書いて送ります。おうちの人と一緒にやってね。'],
-    ['授賞式を待つ', '受賞作品はライブ配信の授賞式で発表します。日にちは近日お知らせします。']
+    ['授賞式を待つ', '締め切りの2週間後、配信の授賞式で受賞作品を発表します。']
   ];
   document.getElementById('steps').innerHTML = steps.map((s, i) =>
     `<div class="st${i < 3 ? ' on' : ''}"><div class="n">${i + 1}</div><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
@@ -242,30 +245,76 @@ footer{padding:28px 0;border-top:1px solid var(--line);color:var(--dim);font-siz
     ['どのツールで作ればいいの？', 'なんでもOKです。Scratch、Roblox Studio、Unity、マインクラフトのコマンドなど、きみが得意なツールで作ってください。'],
     ['お金はかかる？', '参加は無料です。無料で使えるツールだけで作っても、もちろん大丈夫です。'],
     ['ゲームはどうやって提出するの？', 'ゲームを公開したページのリンクを、提出フォームに書いて送ります。ファイルを送る必要はありません。'],
-    ['結果はいつ分かる？', 'ライブ配信の授賞式で発表します。日にちは決まりしだいお知らせします。']
+    ['結果はいつ分かる？', '締め切りの2週間後に、このサイトの「授賞式LIVE」ページで授賞式を公開して発表します。']
   ];
   document.getElementById('faqList').innerHTML = faq.map(f =>
     `<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
 
-  const cd = document.getElementById('cd');
-  function tick() {
-    const ms = DEADLINE - new Date();
-    if (ms <= 0) { cd.textContent = '受付は終了しました'; return; }
-    const d = Math.floor(ms / 864e5), h = Math.floor(ms / 36e5) % 24, m = Math.floor(ms / 6e4) % 60;
-    cd.innerHTML = `<span>あと</span><span><b>${d}</b>日</span><span><b>${h}</b>時間</span><span><b>${m}</b>分</span>`;
-  }
-  tick(); setInterval(tick, 30000);
+  // ★ 授賞式（発表）の日時。締め切りの2週間後
+  const ANNOUNCE = new Date('2027-05-14T19:00:00-07:00');
+  const LIVE_PAGE = 'live.html';
 
-  const btn = document.getElementById('formBtn'), note = document.getElementById('formNote');
-  const closed = new Date() > DEADLINE;
-  if (FORM_URL.startsWith('https://') && !closed) {
-    btn.href = FORM_URL; btn.target = '_blank'; btn.rel = 'noopener';
-    note.textContent = 'フォームは別のページで開きます。';
-  } else {
-    btn.setAttribute('aria-disabled', 'true'); btn.removeAttribute('href');
-    btn.textContent = closed ? '受付は終了しました' : '提出フォームは準備中です';
-    note.textContent = closed ? 'たくさんのご参加、ありがとうございました。' : 'フォームの受付開始まで、もう少し待ってね。';
+  // デモ表示：URLの最後に ?demo=closed（締め切り後）や ?demo=live（発表後）をつけると、その日の見た目になる
+  const demo = new URLSearchParams(location.search).get('demo');
+  const t0 = Date.now();
+  const demoBase = {closed: new Date(DEADLINE.getTime() + 6e4), live: new Date(ANNOUNCE.getTime() + 5 * 6e4), open: null}[demo];
+  const now = () => demoBase ? new Date(demoBase.getTime() + (Date.now() - t0)) : new Date();
+  if (demoBase) {
+    const r = document.createElement('div'); r.className = 'demo';
+    r.textContent = demo === 'closed' ? 'デモ表示：締め切りのあと（発表前）' : 'デモ表示：授賞式の公開後';
+    document.body.appendChild(r);
   }
+
+  const $ = id => document.getElementById(id);
+  const cd = $('cd');
+  const span = ms => {
+    const d = Math.floor(ms / 864e5), h = Math.floor(ms / 36e5) % 24, m = Math.floor(ms / 6e4) % 60, sec = Math.floor(ms / 1e3) % 60;
+    return `<span>あと</span><span><b>${d}</b>日</span><span><b>${h}</b>時間</span><span><b>${m}</b>分</span><span><b>${String(sec).padStart(2, '0')}</b>秒</span>`;
+  };
+  const showDate = ANNOUNCE.toLocaleString('ja-JP', {month: 'long', day: 'numeric', weekday: 'short', hour: '2-digit', minute: '2-digit'});
+
+  let phase = '';
+  function setPhase(p) {
+    if (p === phase) return; phase = p;
+    const btn = $('formBtn'), note = $('formNote'), nav = $('navBtn'), hero = $('heroBtn');
+    if (p === 'open') {
+      if (FORM_URL.startsWith('https://')) {
+        btn.href = FORM_URL; btn.target = '_blank'; btn.rel = 'noopener';
+        note.textContent = 'フォームは別のページで開きます。';
+      } else {
+        btn.setAttribute('aria-disabled', 'true'); btn.removeAttribute('href');
+        btn.textContent = '提出フォームは準備中です';
+        note.textContent = 'フォームの受付開始まで、もう少し待ってね。';
+      }
+      return;
+    }
+    // 締め切りのあと：エントリーボタンをかくして、配信ページへのボタンに変える
+    const live = p === 'live';
+    for (const a of [nav, hero, btn]) {
+      a.href = LIVE_PAGE; a.removeAttribute('target'); a.removeAttribute('aria-disabled');
+    }
+    nav.textContent = '授賞式LIVE';
+    hero.textContent = live ? '授賞式を見る' : '授賞式の配信ページへ';
+    btn.textContent = live ? '授賞式を見る' : '授賞式の配信ページへ';
+    $('dlLabel').textContent = live ? 'AWARD SHOW' : 'AWARD SHOW COUNTDOWN';
+    $('dlTitle').textContent = live ? '授賞式を公開中！' : `受賞発表：${showDate}`;
+    $('entryEn').textContent = 'ENTRY CLOSED';
+    $('entryH2').textContent = live ? '授賞式を公開中！' : '受付は終了しました';
+    $('entryP').textContent = live
+      ? 'NOVA-BOTの司会で、3つの賞を発表しています。'
+      : `たくさんのご参加、ありがとうございました！受賞作品は ${showDate} の授賞式で発表します。`;
+    $('entryList').hidden = true;
+    $('navLive').hidden = true;
+    note.textContent = '配信ページは、このサイトの中にあります。';
+  }
+
+  function tick() {
+    const t = now();
+    if (t < DEADLINE) { setPhase('open'); cd.innerHTML = span(DEADLINE - t); }
+    else if (t < ANNOUNCE) { setPhase('closed'); cd.innerHTML = '<span>発表まで</span>' + span(ANNOUNCE - t).replace('<span>あと</span>', ''); }
+    else { setPhase('live'); cd.innerHTML = ''; }
+  }
+  tick(); setInterval(tick, 1000);
 }
 </script>
 </body>
