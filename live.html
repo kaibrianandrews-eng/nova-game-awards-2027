@@ -132,12 +132,18 @@ h1{font:900 clamp(26px,4vw,40px)/1.2 'Noto Sans JP',sans-serif;margin:6px 0 20px
   }
 
   // YouTube
+  // 公開予約した動画は、開始時刻まで再生できないので、それまでは待機画面のまま
   if (LIVE.YOUTUBE_ID) {
-    const f = document.createElement('iframe');
-    f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(LIVE.YOUTUBE_ID) + '?autoplay=1&mute=1&rel=0&modestbranding=1';
-    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-    f.title = 'NOVA GAME AWARDS 2027 授賞式';
-    stage.prepend(f); goLive();
+    const start = LIVE.SHOW_START ? new Date(LIVE.SHOW_START) : null;
+    const embed = () => {
+      if (live || (start && new Date() < start)) return;
+      const f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(LIVE.YOUTUBE_ID) + '?autoplay=1&mute=1&rel=0&modestbranding=1';
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.title = 'NOVA GAME AWARDS 2027 授賞式';
+      stage.prepend(f); goLive();
+    };
+    embed(); setInterval(embed, 1000);
   }
 
   // HLS（Cloudflare Stream / Owncast など）
